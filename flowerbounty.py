@@ -14,18 +14,28 @@ def draw():
     screen.blit("grass",(0,0))
     bee.draw()
     flower.draw()
+    screen.draw.text(str(score),(250,250))
     if game_over == True:
-        screen.fill("red")
+        screen.fill("black")
+        screen.draw.text("GaMe ovEr",(50,50))
+        screen.draw.text("score:"+str(score),(250,250),fontsize=40)
 def update():
+    global score
     if keyboard.w:
-        bee.y-=5
+        bee.y-=8
     if keyboard.s:
-        bee.y+=5
+        bee.y+=8
     if keyboard.a:
-        bee.x-=5
+        bee.x-=8
     if keyboard.d:
-        bee.x+=5
+        bee.x+=8
     if bee.colliderect(flower):
         flower.x=random.randint(50,450)
         flower.y=random.randint (50,450)
+        score= score+1  
+def OvEr():
+  global game_over 
+  game_over = True
+clock.schedule(OvEr,10) 
 pgzrun.go()
+
